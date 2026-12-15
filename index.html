@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oncologic Emergency: MSCC — สไลด์พร้อมสรุปและบทพูดภาษาไทย</title>
+  <meta name="description" content="สื่อนำเสนอและสรุปเนื้อหา Malignant Spinal Cord Compression (MSCC) ครบ 24 สไลด์ พร้อมบทพูดภาษาไทยและแนวทางจัดการทางคลินิก" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root,
+    [data-theme="light"] {
+      --background: #f1f5f9;
+      --content: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #0284c7;
+      --primary-foreground: #ffffff;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+
+    [data-theme="dark"] {
+      --background: #0b1120;
+      --content: #1e293b;
+      --card: #111827;
+      --border: #1f2937;
+      --card-border: #334155;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #38bdf8;
+      --primary-foreground: #082f49;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Noto Sans Thai', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .slide-shadow { box-shadow: 0 10px 30px -10px rgba(2, 132, 199, 0.14), 0 4px 12px -4px rgba(0, 0, 0, 0.1); }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #000000 !important; }
+      .print-break { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Top Navigation & Controls -->
+  <header class="no-print sticky top-0 z-30 bg-[var(--card)] border-b border-[var(--border)] px-3 sm:px-5 py-2.5">
+    <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Title & Progress -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] flex items-center justify-center font-bold text-xs shrink-0">
+          MSCC
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-semibold truncate text-[var(--foreground)]">
+            Oncologic Emergency: Malignant Spinal Cord Compression
+          </h1>
+          <p class="text-xs text-[var(--muted-foreground)] truncate">
+            สไลด์ต้นฉบับพร้อมสรุปประเด็นและบทพูดภาษาไทย (24 สไลด์)
+          </p>
+        </div>
+      </div>
+
+      <!-- Mode & Utility Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <!-- View Mode Tabs -->
+        <div class="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs">
+          <button id="btnModePresent" onclick="setViewMode('present')"
+            class="px-2.5 py-1.5 rounded-md font-medium transition-colors cursor-pointer">
+            สไลด์ + บทพูด
+          </button>
+          <button id="btnModeOverview" onclick="setViewMode('overview')"
+            class="px-2.5 py-1.5 rounded-md font-medium transition-colors cursor-pointer">
+            ดูทั้งหมด (24 หน้า)
+          </button>
+          <button id="btnModeSummary" onclick="setViewMode('summary')"
+            class="px-2.5 py-1.5 rounded-md font-medium transition-colors cursor-pointer">
+            สรุปภาพรวม
+          </button>
+        </div>
+
+        <!-- Timer Pill -->
+        <div class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs">
+          <span class="text-[var(--muted-foreground)]">เวลา:</span>
+          <span id="timerDisplay" class="font-mono tabular-nums font-semibold">00:00</span>
+          <button id="btnTimerToggle" onclick="toggleTimer()" class="px-1.5 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer hover:opacity-90">เริ่ม</button>
+          <button onclick="resetTimer()" class="px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">รีเซ็ต</button>
+        </div>
+
+        <!-- Font Size Toggle -->
+        <button id="btnFontSize" onclick="cycleFontSize()" title="ปรับขนาดตัวอักษรบทพูด"
+          class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium hover:bg-[var(--content)] cursor-pointer">
+          ตัวอักษร: ปกติ
+        </button>
+
+        <!-- Theme Toggle -->
+        <button id="btnTheme" onclick="toggleTheme()" title="สลับโหมดสว่าง/มืด"
+          class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium hover:bg-[var(--content)] cursor-pointer">
+          โหมดมืด
+        </button>
+
+        <!-- Copy All Scripts -->
+        <button id="btnCopyAll" onclick="copyAllScripts()"
+          class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium hover:bg-[var(--content)] cursor-pointer">
+          คัดลอกบทพูดทั้งหมด
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: Presenter Mode (Slide on Left + Speaker Script & Summary on Right) -->
+  <main id="viewPresent" class="flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-5 py-4 flex flex-col gap-3">
+
+    <!-- Section Filter & Slide Jump Bar -->
+    <div class="no-print flex flex-wrap items-center justify-between gap-2">
+      <div id="sectionPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 max-w-full"></div>
+      <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+        <span id="slideCounter" class="font-mono tabular-nums font-semibold text-[var(--foreground)]">1 / 24</span>
+        <span>•</span>
+        <span id="estTimeTag" class="tabular-nums">~20 วินาที</span>
+      </div>
+    </div>
+
+    <!-- Main Split Stage: Slide Left | Script & Summary Right -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- Left: Actual Slide Image + Controls -->
+      <section class="lg:col-span-7 xl:col-span-7 flex flex-col gap-2.5 min-w-0">
+        <div class="relative rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden slide-shadow group">
+          <div class="aspect-video w-full bg-[var(--content)] flex items-center justify-center relative">
+            <img id="mainSlideImg" src="./slides/slide_01.webp" alt="Slide 1"
+              class="w-full h-full object-contain cursor-zoom-in select-none"
+              onclick="openZoomModal()" />
+            <button onclick="openZoomModal()" title="ขยายเต็มจอ (ปุ่ม F)"
+              class="no-print absolute top-2.5 right-2.5 px-2.5 py-1 rounded-md bg-[var(--card)]/90 border border-[var(--border)] text-xs font-medium text-[var(--foreground)] opacity-85 hover:opacity-100 cursor-pointer">
+              ขยายภาพ
+            </button>
+          </div>
+        </div>
+
+        <!-- Prev / Next Navigation Bar -->
+        <div class="no-print flex items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2">
+          <button id="btnPrev" onclick="prevSlide()"
+            class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm font-medium hover:bg-[var(--content)] disabled:opacity-40 cursor-pointer">
+            ← สไลด์ก่อนหน้า
+          </button>
+
+          <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+            <span class="hidden sm:inline">ใช้ปุ่ม ← / → บนคีย์บอร์ด</span>
+            <select id="slideDropdown" onchange="goToSlide(Number(this.value))"
+              class="rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2 py-1 text-xs cursor-pointer max-w-[180px] sm:max-w-[260px]">
+            </select>
+          </div>
+
+          <button id="btnNext" onclick="nextSlide()"
+            class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-medium hover:opacity-90 disabled:opacity-40 cursor-pointer">
+            สไลด์ถัดไป →
+          </button>
+        </div>
+
+        <!-- Thumbnail Strip -->
+        <div id="thumbStrip" class="no-print flex items-center gap-2 overflow-x-auto py-1 px-0.5"></div>
+      </section>
+
+      <!-- Right: Speaker Script & Key Summary Panel -->
+      <aside class="lg:col-span-5 xl:col-span-5 flex flex-col gap-3 min-w-0">
+
+        <!-- Slide Header Card -->
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2 border-b border-[var(--card-border)] pb-2.5">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap mb-1">
+                <span id="badgeSection" class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-[var(--content)] text-[var(--primary)] border border-[var(--border)]"></span>
+                <span id="badgeNum" class="text-xs font-mono text-[var(--muted-foreground)]"></span>
+              </div>
+              <h2 id="slideTitle" class="text-base sm:text-lg font-bold text-[var(--foreground)] leading-snug"></h2>
+            </div>
+            <button id="btnCopyOne" onclick="copyCurrentScript()"
+              class="no-print shrink-0 px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium hover:bg-[var(--content)] cursor-pointer">
+              คัดลอกบทพูด
+            </button>
+          </div>
+
+          <!-- Speaker Script (บทพูดข้างสไลด์) -->
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wide text-[var(--primary)]">
+                บทพูดสำหรับนำเสนอ (Speaker Script)
+              </span>
+            </div>
+            <div id="speakerScriptBox"
+              class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3.5 leading-relaxed text-[var(--foreground)] whitespace-pre-line">
+            </div>
+          </div>
+
+          <!-- Interactive Quiz Reveal (shown only on Slide 24) -->
+          <div id="quizBox" class="hidden rounded-lg border border-[var(--border)] bg-[var(--content)] p-3.5 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold text-[var(--foreground)]">เฉลยข้อสอบท้ายสไลด์ (Quiz Answer)</span>
+              <button id="btnRevealQuiz" onclick="toggleQuizAnswer()"
+                class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-medium cursor-pointer">
+                ดูเฉลย
+              </button>
+            </div>
+            <div id="quizAnswerContent" class="hidden text-xs sm:text-sm leading-relaxed text-[var(--foreground)] pt-1 border-t border-[var(--card-border)]">
+              <p class="font-semibold text-[var(--success)] mb-1">คำตอบที่ถูกต้อง: D. Isotonic saline hydration and IV dexamethasone</p>
+              <p class="text-[var(--muted-foreground)]">
+                ในภาวะ <strong>Brain herniation จาก Brain metastasis</strong> ต้องให้การรักษาประคับประคองฉุกเฉินทันทีเป็นอันดับแรก (First-line) ด้วย <strong>IV Dexamethasone</strong> (ลดภาวะ vasogenic brain edema อย่างรวดเร็ว ออกฤทธิ์ไวกว่าแบบรับประทานซึ่งเสี่ยงสำลักในผู้ป่วยซึม/กำลัง herniate) ร่วมกับ <strong>Isotonic saline</strong> (หลีกเลี่ยงสารน้ำ hypotonic ที่จะทำให้สมองบวมมากขึ้น) ส่วน WBRT และ Craniotomy เป็นการรักษาเฉพาะตามมาภายหลัง และ Intrathecal chemo ห้ามใช้ในภาวะ ICP สูง/herniation
+              </p>
+            </div>
+          </div>
+
+          <!-- Structured Key Points Summary -->
+          <div class="flex flex-col gap-1.5 pt-1">
+            <span class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
+              สรุปประเด็นสำคัญในสไลด์นี้
+            </span>
+            <ul id="keyPointsList" class="space-y-1.5 text-xs sm:text-sm text-[var(--foreground)] pl-4 list-disc"></ul>
+          </div>
+
+          <!-- Clinical Tip / Diagram Explanation -->
+          <div id="pearlBox" class="hidden rounded-lg bg-[var(--content)] border border-[var(--card-border)] px-3 py-2.5 text-xs leading-relaxed">
+            <span class="font-semibold text-[var(--warning)]">จุดเน้น / คำอธิบายภาพ: </span>
+            <span id="pearlText" class="text-[var(--foreground)]"></span>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+  </main>
+
+  <!-- VIEW 2: All Slides Overview (Slide + Script Side-by-Side Grid) -->
+  <main id="viewOverview" class="hidden flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-5 py-4 flex flex-col gap-4">
+    <div class="no-print flex flex-wrap items-center justify-between gap-3 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3">
+      <div class="flex items-center gap-2 flex-1 min-w-[220px]">
+        <input id="searchInput" type="text" oninput="renderOverview()"
+          placeholder="ค้นหาคำสำคัญในสไลด์หรือบทพูด (เช่น MRI, Dexamethasone, Patchell, Winking owl)..."
+          class="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-3 py-1.5 text-xs sm:text-sm focus:outline-none" />
+      </div>
+      <div class="flex items-center gap-2">
+        <select id="overviewFilter" onchange="renderOverview()"
+          class="rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] px-2.5 py-1.5 text-xs">
+          <option value="all">ทุกหมวดหมู่ (24 สไลด์)</option>
+          <option value="บทนำและกลไก">บทนำและกลไก (1–3)</option>
+          <option value="พยาธิสรีรวิทยาและสาเหตุ">พยาธิสรีรวิทยาและสาเหตุ (4–6)</option>
+          <option value="อาการทางคลินิก">อาการทางคลินิก (7–8)</option>
+          <option value="การตรวจวินิจฉัย">การตรวจวินิจฉัย (9–12)</option>
+          <option value="การรักษาและงานวิจัย">การรักษาและงานวิจัย (13–21)</option>
+          <option value="สรุปและแบบฝึกหัด">สรุปและแบบฝึกหัด (22–24)</option>
+        </select>
+        <button onclick="window.print()"
+          class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-medium hover:bg-[var(--content)] cursor-pointer">
+          พิมพ์ / PDF
+        </button>
+      </div>
+    </div>
+
+    <div id="overviewList" class="flex flex-col gap-4"></div>
+  </main>
+
+  <!-- VIEW 3: Executive Summary View -->
+  <main id="viewSummary" class="hidden flex-1 max-w-[1100px] w-full mx-auto px-3 sm:px-5 py-5 flex flex-col gap-4">
+    <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 flex flex-col gap-4">
+      <div class="border-b border-[var(--card-border)] pb-3">
+        <h2 class="text-lg sm:text-xl font-bold text-[var(--foreground)]">
+          สรุปภาพรวมทั้งหมด: Malignant Spinal Cord Compression (MSCC)
+        </h2>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-1">
+          สรุปเนื้อหาสำคัญทั้ง 24 สไลด์ เพื่อทบทวนก่อนขึ้นพูดนำเสนอหรือเตรียมสอบ
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1.5">
+          <h3 class="font-bold text-[var(--primary)]">1. ความสำคัญและกลไกการเกิด (สไลด์ 1–6)</h3>
+          <ul class="list-disc pl-4 space-y-1 text-[var(--foreground)]">
+            <li><strong>True Oncologic Emergency:</strong> ต้องวินิจฉัยและรักษาเร่งด่วนเพื่อรักษาความสามารถในการเดินและควบคุมการขับถ่าย</li>
+            <li><strong>กลไกพบบ่อยสุด:</strong> มะเร็งแพร่กระจายทางเลือดมาที่กระดูกสันหลัง (โดยเฉพาะ <strong>Pedicle</strong>) แล้วลุกลามเข้าสู่ Epidural space หรือกระดูกหักยุบกดทับไขสันหลัง</li>
+            <li><strong>พยาธิสรีรวิทยา:</strong> กดทับ → venous stasis → หลั่ง IL/Prostaglandin → <strong>Vasogenic edema</strong> (Steroids ช่วยตรงนี้!) → ขาดเลือด → Cytotoxic edema → เสียหายถาวร</li>
+            <li><strong>สาเหตุหลัก:</strong> Breast (25%), Lung (20%), Prostate (15%) | <strong>ตำแหน่ง:</strong> Thoracic 70%, Lumbar 20%, Cervical 10% (พบหลายระดับ ~20–30%)</li>
+          </ul>
+        </div>
+
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1.5">
+          <h3 class="font-bold text-[var(--primary)]">2. อาการและการวินิจฉัย (สไลด์ 7–12)</h3>
+          <ul class="list-disc pl-4 space-y-1 text-[var(--foreground)]">
+            <li><strong>อาการแรกสุด:</strong> ปวดหลัง (Back pain) ปวดตอนกลางคืน/ตื่นนอน แย่ลงเมื่อไอ จาม เบ่ง หรือนอนราบ มักนำมาก่อนอาการทางระบบประสาทเป็นสัปดาห์ถึงเดือน</li>
+            <li><strong>อาการระบบประสาท:</strong> อ่อนแรง, ชาแบบมีระดับ/Band-like paresthesia, ปัสสาวะไม่ออก/ท้องผูก (แยก Spinal cord vs Cauda equina จาก Table 5)</li>
+            <li><strong>X-ray:</strong> เห็น <em>Winking owl sign</em> ต่อเมื่อเสียมวลกระดูก >50% (False-negative 17%)</li>
+            <li><strong>MRI Whole Spine (Gold standard, แม่นยำ 95%):</strong> T1 low / T2 high signal — ส่งภายใน <strong>24 ชม.</strong> ถ้ามี neuro deficit, ภายใน <strong>1 สัปดาห์</strong> ถ้าปวดหลังอย่างเดียว</li>
+          </ul>
+        </div>
+
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1.5">
+          <h3 class="font-bold text-[var(--primary)]">3. การรักษาด้วย Steroids &amp; งานวิจัยหลัก (สไลด์ 13–19)</h3>
+          <ul class="list-disc pl-4 space-y-1 text-[var(--foreground)]">
+            <li><strong>Dexamethasone:</strong> ให้<strong>ทันทีที่สงสัย MSCC</strong> ไม่ต้องรอผล MRI — ขนาดมาตรฐาน <strong>10 mg IV bolus ตามด้วย 4 mg IV q6h</strong> (ลดผลข้างเคียงเทียบเท่า high-dose 96–100 mg)</li>
+            <li><strong>Patchell et al. (Lancet 2005, N=111):</strong> ในผู้ป่วย selected (single level, life expectancy &gt;3 เดือน, ไม่เป็นอัมพาตสนิท &gt;48 ชม., ไม่ใช่กลุ่ม radiosensitive) <strong>Surgery + Post-op RT</strong> เหนือกว่า RT อย่างเดียวชัดเจน: เดินได้ <strong>84% vs 57%</strong>, กลับมาเดินได้ <strong>62% vs 19%</strong>, ระยะเวลาเดินได้นานกว่า <strong>122 vs 13 วัน</strong></li>
+            <li><strong>Radiotherapy (Rades 2004):</strong> 30 Gy / 10 fractions ได้ผลไม่ต่างจาก 40 Gy / 20 fractions</li>
+          </ul>
+        </div>
+
+        <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3.5 space-y-1.5">
+          <h3 class="font-bold text-[var(--primary)]">4. การเลือกวิธีรักษาและ Key Message (สไลด์ 20–24)</h3>
+          <ul class="list-disc pl-4 space-y-1 text-[var(--foreground)]">
+            <li><strong>เลือกผ่าตัด (Surgery + RT) เมื่อ:</strong> กระดูกสันหลังไม่มั่นคง (unstable spine), มีชิ้นกระดูกกดทับ, เนื้องอกดื้อรังสี (เช่น RCC, Melanoma), ไม่ทราบ primary site ต้องเอาชิ้นเนื้อ, หรือแย่ลงระหว่างฉายแสง (แต่ต้องระวัง morbidity 20%, mortality 5%)</li>
+            <li><strong>เลือกฉายแสงอย่างเดียว (RT alone) เมื่อ:</strong> มะเร็งไวต่อรังสี (Lymphoma, Myeloma, Germ cell), กดทับหลายระดับ, คาดว่ามีชีวิต &lt;3 เดือน หรือไม่พร้อมผ่าตัด</li>
+            <li><strong>พยากรณ์โรค:</strong> ถ้ายังเดินได้ก่อนรักษา 75–100% จะยังเดินได้ต่อ แต่ถ้าเป็นอัมพาตแล้วมีโอกาสฟื้นเพียง 15–30%</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button onclick="setViewMode('present'); goToSlide(0);"
+          class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-medium cursor-pointer hover:opacity-90">
+          เริ่มดูสไลด์พร้อมบทพูด →
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Fullscreen Zoom Modal -->
+  <div id="zoomModal" class="hidden fixed inset-0 z-50 bg-black/85 flex flex-col items-center justify-center p-3 sm:p-6" onclick="closeZoomModal()">
+    <div class="w-full max-w-6xl flex items-center justify-between text-white text-xs mb-2" onclick="event.stopPropagation()">
+      <span id="zoomCaption" class="font-medium truncate"></span>
+      <div class="flex items-center gap-2">
+        <button onclick="prevSlide(); updateZoomImage();" class="px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 cursor-pointer">← ก่อนหน้า</button>
+        <button onclick="nextSlide(); updateZoomImage();" class="px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 cursor-pointer">ถัดไป →</button>
+        <button onclick="closeZoomModal()" class="px-2.5 py-1 rounded bg-white/20 hover:bg-white/30 cursor-pointer">ปิด (Esc)</button>
+      </div>
+    </div>
+    <img id="zoomImg" src="" alt="Zoomed Slide" class="max-h-[85vh] max-w-full object-contain rounded-lg shadow-2xl" onclick="event.stopPropagation()" />
+  </div>
+
+  <script>
+    window.SLIDE_IMAGES = Array.from({ length: 24 }, (_, i) => `./slides/slide_${String(i + 1).padStart(2, '0')}.webp`);
+
+    const SLIDES_DATA = [
+      {
+        num: 1,
+        section: "บทนำและกลไก",
+        title: "Malignant Spinal Cord Compression (MSCC)",
+        estSeconds: 20,
+        script: "สวัสดีครับ/ค่ะ วันนี้จะมานำเสนอเรื่อง Oncologic Emergency ที่สำคัญและพบได้บ่อยในเวชปฏิบัติ นั่นคือภาวะ Malignant Spinal Cord Compression หรือเรียกย่อๆ ว่า MSCC ซึ่งเป็นภาวะที่ก้อนมะเร็งกดทับไขสันหลัง จัดเป็นภาวะฉุกเฉินทางมะเร็งวิทยาที่ต้องรีบวินิจฉัยและให้การรักษาอย่างทันท่วงทีครับ/ค่ะ",
+        summary: [
+          "หัวข้อหลัก: ภาวะก้อนมะเร็งกดทับไขสันหลัง (Malignant Spinal Cord Compression: MSCC)",
+          "เป็น True Oncologic Emergency ที่ส่งผลต่อคุณภาพชีวิตและความสามารถในการเดินของผู้ป่วยโดยตรง"
+        ],
+        pearl: "ใช้เวลาเปิดหัวข้อสั้นกระชับ เพื่อดึงความสนใจไปยังความเร่งด่วนของการวินิจฉัยตั้งแต่ระยะแรก"
+      },
+      {
+        num: 2,
+        section: "บทนำและกลไก",
+        title: "MSCC : Mechanism (แผนภาพกลไกการเกิด)",
+        estSeconds: 40,
+        script: "มาดูกลไกการเกิด MSCC ตามแผนภาพนี้ครับ เซลล์มะเร็งจากก้อนปฐมภูมิสามารถลุกลามมากดทับไขสันหลังได้ 2 เส้นทางหลัก เส้นทางแรกคือทางขวา Direct invasion เป็นการลุกลามโดยตรงจากก้อนมะเร็งบริเวณข้างกระดูกสันหลัง (paraspinal region) ส่วนเส้นทางหลักทางซ้ายคือ Hematogenous spreading การแพร่กระจายทางกระแสเลือด ซึ่งส่วนใหญ่จะไปที่กระดูกสันหลังก่อน (Metastasis to bone at spine) แล้วเกิดได้ 2 แบบ คือ ก้อนเนื้อเยื่อลุกลามเข้าไปในช่องเหนือเยื่อหุ้มไขสันหลัง (Epidural space) หรือทำให้กระดูกหักยุบ (Pathologic bone fracture) จนชิ้นส่วนกระดูกไปกดทับไขสันหลังครับ นอกจากนี้ยังอาจกระจายเข้าเนื้อไขสันหลังโดยตรง (Intramedullary) แต่พบได้น้อยครับ",
+        summary: [
+          "เส้นทางที่ 1 (Hematogenous spreading): แพร่กระจายทางเลือดไปกระดูกสันหลัง → ก้อนเนื้อโตเข้า Epidural space หรือเกิด Pathologic fracture กดไขสันหลัง",
+          "เส้นทางที่ 2 (Direct invasion): มะเร็งบริเวณ Paraspinal ลุกลามผ่านช่องประสาทเข้ามากดทับโดยตรง",
+          "Intramedullary metastasis (รวมถึง leptomeningeal involvement) พบได้น้อย"
+        ],
+        pearl: "ชี้ตามลูกศรในแผนภาพจากบนลงล่าง จะช่วยให้ผู้ฟังเห็นภาพแยกความแตกต่างระหว่างก้อนเนื้อกด (Soft tissue) กับกระดูกหักกด (Bone fragment) ซึ่งมีผลต่อการเลือกวิธีผ่าตัดในสไลด์ท้ายๆ"
+      },
+      {
+        num: 3,
+        section: "บทนำและกลไก",
+        title: "MSCC : Mechanism (กายวิภาคภาคตัดขวาง)",
+        estSeconds: 35,
+        script: "เมื่อดูภาพตัดขวางของกระดูกสันหลังจะเข้าใจชัดเจนขึ้นครับ กลไกที่พบบ่อยที่สุด (Most common mechanism) คือวงกลมสีแดงด้านขวา Extradural tumors เป็นการที่ก้อนมะเร็งจากกระดูกสันหลังหรือกระดูกที่หักยุบ ยื่นเข้ามากดทับใน Epidural space จากภายนอกเยื่อหุ้มดูรา รองลงมาคือการลุกลามโดยตรงจาก paravertebral lesion ผ่านทางช่องเส้นประสาท ส่วนวงกลมสีแดงด้านซ้ายคือ Intradural-extramedullary และ Intramedullary metastases ซึ่งอยู่ภายในตัวไขสันหลัง พบได้น้อยมากและมักสัมพันธ์กับการแพร่กระจายเข้าสู่เยื่อหุ้มสมองและไขสันหลัง (leptomeningeal metastases) ครับ",
+        summary: [
+          "Extradural / Epidural extension (พบบ่อยที่สุด): จาก soft tissue tumor หรือ pathologic fracture",
+          "Direct extension ของ paravertebral lesion เข้าสู่ epidural space",
+          "Intramedullary metastases: พบน้อย (Rare) มักพบร่วมกับ leptomeningeal metastases"
+        ],
+        pearl: "ในภาพตัดขวาง วงกลมสีแดงด้านขวา (Extradural) กินพื้นที่จาก Vertebral body เข้ามากด Spinal cord ชัดเจน"
+      },
+      {
+        num: 4,
+        section: "พยาธิสรีรวิทยาและสาเหตุ",
+        title: "MSCC : Pathophysiology (ลำดับการบาดเจ็บของไขสันหลัง)",
+        estSeconds: 45,
+        script: "สไลด์นี้จากวารสาร Lancet Oncology แสดงพยาธิสรีรวิทยาและเหตุผลว่าทำไมเราต้องรีบรักษาครับ เริ่มจากก้อนมะเร็งใน Epidural space ทำให้เกิดการกดทับและเลือดดำคั่ง (Venous stasis) กระตุ้นให้หลั่งสารอักเสบ Interleukin และ Prostaglandin นำไปสู่ภาวะบวมน้ำแบบ Vasogenic edema ซึ่งจุดนี้เองที่ยา Steroids เข้าไปยับยั้งได้โดยตรง หากปล่อยไว้ ความบวมจะทำให้เกิดอาการทางระบบประสาทและนำไปสู่ภาวะขาดเลือด (Ischaemia) เมื่อขาดเลือดจะมีสัญญาณกรดอะมิโนทำให้เกิด Cytotoxic edema ช่องแคลเซียมเปิด และเกิดการทำลายเซลล์ประสาทอย่างถาวร (Permanent damage) ดังนั้นการรีบให้ Steroids ร่วมกับ Surgical decompression หรือ Radiotherapy จึงเป็นการตัดวงจรก่อนที่จะเสียหายถาวรครับ",
+        summary: [
+          "Epidural tumor → Compression & Venous stasis → Interleukin / Prostaglandin",
+          "เกิด Vasogenic oedema (ยับยั้งได้ด้วย Steroids) → Neurological deficits และ Ischaemia",
+          "หากขาดเลือดต่อเนื่อง → Cytotoxic oedema → Calcium channels open → Permanent damage",
+          "Surgical decompression และ Radiotherapy ช่วยดึงผู้ป่วยกลับมาสู่ Recovery ก่อนถึงจุดเสียหายถาวร"
+        ],
+        pearl: "จุดสำคัญในแผนภาพ: Steroids (กล่องเหลือง) ออกฤทธิ์ลด Interleukin/Prostaglandin เพื่อลด Vasogenic oedema ได้ทันที"
+      },
+      {
+        num: 5,
+        section: "พยาธิสรีรวิทยาและสาเหตุ",
+        title: "MSCC : Etiologies (สาเหตุของมะเร็งปฐมภูมิ)",
+        estSeconds: 35,
+        script: "สำหรับชนิดของมะเร็งที่เป็นสาเหตุของ MSCC พบบ่อยที่สุด 3 อันดับแรกคิดเป็นประมาณ 60% ของผู้ป่วยทั้งหมด ได้แก่ มะเร็งเต้านม 25% มะเร็งปอด 20% และมะเร็งต่อมลูกหมาก 15% นอกจากนี้ยังพบได้ในมะเร็งไทรอยด์, มะเร็งไต (RCC), Lymphoma, Multiple myeloma และ Malignant melanoma ครับ โดยตารางด้านขวาแสดงแนวโน้มลักษณะรอยโรคในกระดูก กลุ่มบนอย่าง Myeloma, Renal, Melanoma มักเกิดการทำลายกระดูกแบบ Osteolysis ส่วนกลุ่มล่างอย่าง Prostate และ Breast จะพบลักษณะ Osteosclerosis ได้เด่นกว่าครับ",
+        summary: [
+          "Top 3 ที่พบบ่อยสุด: Breast cancer (25%), Lung cancer (20%), Prostate cancer (15%)",
+          "สาเหตุอื่นๆ: Thyroid, RCC, Lymphoma, Multiple myeloma, Malignant melanoma",
+          "ตารางด้านขวา: Myeloma (70–95%), Renal (20–25%) เด่นทาง Osteolysis; ส่วน Breast/Prostate (65–75%) มีลักษณะ Osteosclerosis เด่น"
+        ],
+        pearl: "การจำชนิดมะเร็งสำคัญมาก เพราะกลุ่ม Lymphoma/Myeloma ไวต่อรังสี (Radiosensitive) ส่วน RCC/Melanoma ดื้อต่อรังสี (Radioresistant)"
+      },
+      {
+        num: 6,
+        section: "พยาธิสรีรวิทยาและสาเหตุ",
+        title: "MSCC : Locations (ตำแหน่งที่พบบ่อย)",
+        estSeconds: 30,
+        script: "ในด้านตำแหน่ง ก้อนมะเร็งที่แพร่กระจายมามักเกิดที่กระดูกสันหลัง โดยส่วนที่พบบ่อยที่สุดคือบริเวณ Pedicle มากกว่ากระดูกส่วนอื่นๆ เมื่อดูตามระดับของกระดูกสันหลัง พบมากที่สุดที่ระดับอก (Thoracic) ถึง 70% เนื่องจากช่องไขสันหลังแคบและมีจำนวนปล้องมาก รองลงมาคือระดับเอว (Lumbar) 20% และระดับคอ (Cervical) 10% ที่สำคัญคือมีผู้ป่วยถึงประมาณ 20% ที่มีการกดทับพร้อมกันหลายระดับ (Multiple levels) ครับ",
+        summary: [
+          "ตำแหน่งในปล้องกระดูก: พบบ่อยสุดที่ Pedicle มากกว่าส่วนอื่นของโครงกระดูก",
+          "ระดับกระดูกสันหลัง: Thoracic 70% > Lumbar 20% > Cervical 10%",
+          "Multiple levels: พบประมาณ 20% (จึงเป็นที่มาว่าทำไมต้องทำ MRI whole spine)"
+        ],
+        pearl: "ตัวเลข 70 / 20 / 10 และ Multiple 20% เชื่อมโยงโดยตรงกับการส่งตรวจ Whole-spine MRI ในสไลด์ที่ 10"
+      },
+      {
+        num: 7,
+        section: "อาการทางคลินิก",
+        title: "MSCC : Clinical presentations — อาการปวดหลัง",
+        estSeconds: 35,
+        script: "มาดูอาการแสดงทางคลินิกครับ อาการแรกสุดที่พบได้บ่อยที่สุดคือ 'อาการปวดหลัง' (Back pain) ลักษณะเด่นของการปวดกระดูกจากมะเร็งคือ ปวดรุนแรงไม่ทุเลา ปวดมากตอนกลางคืน หรือปวดจนต้องตื่นกลางดึก อาจมีปวดร้าวตามแนวเส้นประสาท (radicular pain) และอาการปวดจะแย่ลงเวลาไอ จาม เบ่ง (Valsalva) หรือเวลานอนราบ ซึ่งแตกต่างจากปวดหลังทั่วไปที่จะดีขึ้นเวลานอน อาการปวดนี้มักเกิดขึ้นนำมาก่อนที่จะมีอาการอ่อนแรงหรือชาเป็นสัปดาห์หรือเป็นเดือน ดังนั้นหากผู้ป่วยมะเร็งมีอาการปวดหลังเกิดขึ้นใหม่ ต้องรีบประเมินทันทีครับ",
+        summary: [
+          "Back pain เป็นอาการแรกสุด (มักนำมาก่อน neurologic deficit เป็นสัปดาห์ถึงเดือน)",
+          "ลักษณะเฉพาะ: Intractable pain, Night pain, Wakening pain, Radicular/Referred pain",
+          "ปัจจัยกระตุ้น: ไอ จาม นอนราบ (Recumbent position) และ Valsalva maneuver",
+          "ข้อความเน้น: ผู้ป่วยมะเร็งที่มีอาการปวดหลังใหม่ทุกรายต้องได้รับการประเมินทันที"
+        ],
+        pearl: "Red flag ที่ห้ามพลาด: ปวดตอนนอนราบ + ปวดกลางคืนจนตื่น ในผู้ป่วยมีประวัติมะเร็ง"
+      },
+      {
+        num: 8,
+        section: "อาการทางคลินิก",
+        title: "MSCC : Clinical presentations — อาการทางระบบประสาท",
+        estSeconds: 45,
+        script: "เมื่อโรคดำเนินต่อไปจะเกิดอาการทางระบบประสาท 3 กลุ่มหลัก คือ 1) กล้ามเนื้ออ่อนแรง เช่น อัมพาตทั้งสี่แขนขาหากกดระดับคอ (Quadriplegia) หรือครึ่งท่อนล่างหากกดระดับอก (Paraplegia) 2) สูญเสียความรู้สึกตามระดับประสาท โดยอาการชาเป็นแถบรอบลำตัว (Band-like paresthesias) ถือเป็นสัญญาณเตือนอันตรายของการกดทับในช่อง epidural และ 3) ระบบประสาทอัตโนมัติผิดปกติ เช่น ปัสสาวะไม่ออกและท้องผูก ตารางที่ 5 ด้านล่างช่วยแยกการกดทับที่ Spinal cord กับ Cauda equina โดย Spinal cord จะอ่อนแรงแบบเกร็งสมมาตร รีเฟล็กซ์ไวและ Babinski positive ส่วน Cauda equina จะอ่อนแรงแบบปวกเปียกไม่สมมาตร รีเฟล็กซ์ลดลง และชารอบก้นแบบ Saddle area ครับ",
+        summary: [
+          "1) Motor: Quadriplegia (cervical) หรือ Paraplegia (thoracic)",
+          "2) Sensory loss: สูญเสียความรู้สึกเจ็บ/ร้อนเย็น/สัมผัส; Band-like paresthesias เป็นสัญญาณอันตราย",
+          "3) Autonomic dysfunction (upper lumbar): ปัสสาวะคั่ง (Urinary retention), ท้องผูก",
+          "Table 5 แยก Spinal cord (สมมาตร, spastic, hyperreflexia, extensor plantar, ชาเป็น level) vs Cauda equina (ไม่สมมาตร, flaccid, hyporeflexia, saddle anesthesia)"
+        ],
+        pearl: "อ่านสรุป Table 5 เทียบ Spinal cord กับ Cauda equina สั้นๆ จะช่วยให้สไลด์นี้สมบูรณ์และดูแม่นยำทางคลินิกมาก"
+      },
+      {
+        num: 9,
+        section: "การตรวจวินิจฉัย",
+        title: "MSCC : Investigation — Plain Film X-ray",
+        estSeconds: 35,
+        script: "ในการส่งตรวจวินิจฉัย เริ่มที่ Plain film X-ray ของกระดูกสันหลัง ข้อดีคือทำได้ทันที แต่ข้อจำกัดสำคัญคือความจำเพาะและความไวต่ำ มีผลลบลวงสูงถึง 17% เพราะรอยโรคในกระดูกสันหลังจะมองเห็นจากฟิล์มเอกซเรย์ได้ก็ต่อเมื่อเนื้อกระดูกถูกทำลายไปแล้วมากกว่า 50% สำหรับลักษณะที่ตรวจพบได้ เช่น การกร่อนหายไปของ pedicle ข้างหนึ่งที่เรียกว่า 'Winking owl sign' ดังภาพล่างขวาที่เหมือนนกฮูกขยิบตา กระดูกสันหลังยุบตัวดังลูกศรสีขาวด้านบน หรือรอยโรคแบบ osteolytic และ osteoblastic ครับ",
+        summary: [
+          "Plain X-ray ทำได้ทันที แต่มี False-negative สูง (17%)",
+          "ความไวต่ำ: เห็นรอยโรคได้ต่อเมื่อสูญเสียมวลกระดูกไปแล้ว ≥ 50%",
+          "Findings: Pedicle erosion ('Winking owl' sign), กระดูกสันหลังยุบ (Collapse), Osteolytic/Osteoblastic lesion"
+        ],
+        pearl: "ชี้ภาพเอกซเรย์ด้านขวา: รูปบนคือ vertebral collapse (ลูกศรขาว), รูปล่างคือ Winking owl sign (pedicle ข้างหนึ่งหายไป)"
+      },
+      {
+        num: 10,
+        section: "การตรวจวินิจฉัย",
+        title: "MSCC : Investigation — MRI Spine & การตรวจอื่น",
+        estSeconds: 40,
+        script: "การตรวจที่เป็น Gold standard คือ MRI spine ซึ่งมีความแม่นยำสูงถึง 95% คำแนะนำคือควรส่งทำ Whole-spine MRI ในผู้ป่วยที่ทราบว่าเป็นมะเร็ง เพราะมีโอกาสพบการกดทับหลายระดับพร้อมกันได้ถึง 20-30% สำหรับระยะเวลาในการส่งตรวจ หากแค่สงสัย bone metastasis โดยยังไม่มีอาการทางระบบประสาท ควรทำ MRI ภายใน 1 สัปดาห์ แต่ถ้าสงสัย MSCC ที่มีอาการทางระบบประสาทแล้ว ต้องส่ง MRI ฉุกเฉินภายใน 24 ชั่วโมงครับ ส่วน Myelography ปัจจุบันเก็บไว้ใช้เฉพาะกรณีที่ทำ MRI ไม่ได้หรือภาพไม่ชัด และ Bone scan ใช้คัดกรองการกระจายไปกระดูกได้ดี แต่ไม่เพียงพอในการประเมินการกดทับไขสันหลังครับ",
+        summary: [
+          "MRI Spine = Gold standard (ความแม่นยำ 95%), แนะนำ Whole-spine MRI (พบร่วมหลายระดับ 20–30%)",
+          "ระยะเวลาส่ง MRI: ภายใน 1 สัปดาห์ (สงสัย spinal met ไม่มี neuro deficit) / ภายใน 24 ชม. (สงสัย MSCC ที่มีอาการทางระบบประสาท)",
+          "Myelography: ใช้เมื่อมีข้อห้ามทำ MRI หรือภาพ MRI ไม่ชัด",
+          "Bone scan: คัดกรอง bone metastasis ได้ดี แต่ประเมิน cord compression ไม่ได้"
+        ],
+        pearl: "ตัวเลขต้องจำ: MRI ภายใน 24 ชม. เมื่อมี Neurological signs & symptoms และต้องตรวจ Whole spine"
+      },
+      {
+        num: 11,
+        section: "การตรวจวินิจฉัย",
+        title: "MSCC : Investigation — ลักษณะภาพ MRI",
+        estSeconds: 25,
+        script: "ตัวอย่างภาพ MRI ของผู้ป่วย MSCC ครับ โดยลักษณะที่พบในภาพ MRI คือจะเห็นสัญญาณต่ำ (Low signal intensity) ในภาพ T1 และสัญญาณสูง (High signal intensity) ในภาพ T2 จากภาพด้านซ้ายแสดงการกดทับไขสันหลังบริเวณกระดูกสันหลังระดับ T6-T7 ที่มีก้อนเข้าไปเบียดตัว spinal cord อย่างชัดเจน ส่วนภาพด้านขวาแสดงภาวะ Cauda Equina Syndrome จากก้อนที่กดทับบริเวณกระดูกสันหลังส่วนเอวตามลูกศรชี้ครับ",
+        summary: [
+          "MRI Finding: T1 Low signal intensity และ T2 High signal intensity",
+          "ภาพซ้าย: Spinal cord compression ที่ระดับ T6–T7",
+          "ภาพขวา: Cauda Equina Syndrome (ก้อนกดทับบริเวณ lumbar spine)"
+        ],
+        pearl: "ชี้เปรียบเทียบภาพซ้าย (ระดับอก T6–T7 กดตัว cord) กับภาพขวา (ระดับเอวกดกลุ่มรากประสาท Cauda equina)"
+      },
+      {
+        num: 12,
+        section: "การตรวจวินิจฉัย",
+        title: "MSCC : เป้าหมายการรักษาและพยากรณ์โรค",
+        estSeconds: 40,
+        script: "ก่อนเข้าสู่การรักษา ขอย้ำอีกครั้งว่า MSCC เป็น True oncologic emergency ครับ เป้าหมายหลักของการรักษาคือ การฟื้นฟูหรือรักษาการทำงานของระบบประสาทให้คงอยู่ ควบคู่กับการลดปวด ควบคุมก้อนมะเร็งเฉพาะที่ และสร้างความมั่นคงให้กระดูกสันหลัง ในด้านพยากรณ์โรค อัตรารอดชีวิตเฉลี่ย (Median OS) อยู่ที่ประมาณ 3 ถึง 16 เดือน ขึ้นอยู่กับชนิดมะเร็งและการลุกลาม แต่สิ่งสำคัญที่สุดคือผลลัพธ์ด้านการใช้งานระบบประสาทขึ้นอยู่กับระยะเวลาและความรุนแรงก่อนเริ่มรักษา หากผู้ป่วยยังเดินได้ก่อนวินิจฉัย โอกาสที่จะยังเดินได้หลังรักษามีถึง 75-100% แต่ถ้าปล่อยจนเป็นอัมพาตแล้ว โอกาสกลับมาเดินได้จะเหลือเพียง 15-30% เท่านั้นครับ",
+        summary: [
+          "เป้าหมาย: รักษา/ฟื้นฟู neurologic function, ลดปวด, คุมก้อนเฉพาะที่, เสริมความแข็งแรงกระดูกสันหลัง",
+          "พยากรณ์โรค: Median OS 3–16 เดือน (มักเสียชีวิตจาก systemic progression)",
+          "ตัวชี้วัดสำคัญ: Ambulatory ก่อนรักษา → 75–100% ยังเดินได้; Paraplegia แล้ว → เหลือโอกาสฟื้นเพียง 15–30%"
+        ],
+        pearl: "สถิติ 75–100% vs 15–30% เป็นเหตุผลที่ทรงพลังที่สุดว่าทำไมต้องรีบรักษาก่อนผู้ป่วยเดินไม่ได้"
+      },
+      {
+        num: 13,
+        section: "การรักษาและงานวิจัย",
+        title: "MSCC : Management — Corticosteroids",
+        estSeconds: 45,
+        script: "เมื่อมาถึงการรักษา ยาตัวแรกที่ต้องให้ในผู้ป่วย MSCC ทุกรายและต้องให้ทันทีที่สงสัยโดยไม่ต้องรอผล MRI คือ Corticosteroids เพื่อลดการบวมน้ำแบบ vasogenic และบรรเทาปวดครับ คำถามคือขนาดยาที่เหมาะสมคือเท่าไร ขนาดแนะนำคือ Dexamethasone 10 mg IV bolus แล้วตามด้วย 4 mg ทุก 6 ชั่วโมง อ้างอิงจากตารางงานวิจัยด้านล่าง แม้การศึกษาของ Sorensen พบว่า high-dose 96 mg ช่วยให้เดินได้ดีขึ้นเทียบกับไม่ได้ยา แต่เมื่อเทียบ High-dose กับ Low-dose ในการศึกษาของ Vecht พบว่าได้ผลด้านการลดปวดและการเดินไม่ต่างกัน และในรายงานของ Heimdal พบว่า High-dose เพิ่มผลข้างเคียงรุนแรงถึง 14% เทียบกับ 0% ในกลุ่ม Low-dose จึงแนะนำใช้ขนาด 10 mg IV ตามด้วย 4 mg q6h ครับ",
+        summary: [
+          "ให้ Corticosteroids ทันทีที่สงสัย MSCC ในผู้ป่วยทุกราย (ลด vasogenic cord edema และลดปวด)",
+          "ขนาดยาแนะนำ: Dexamethasone 10 mg IV bolus แล้วต่อด้วย 4 mg IV ทุก 6 ชั่วโมง (16 mg/day)",
+          "Sorensen et al.: High-dose dexa ดีกว่าไม่ให้ยา (เดินได้ 81% vs 63%) แต่ผลข้างเคียงสูง",
+          "Vecht et al. & Heimdal et al.: High-dose (96–100 mg) vs Low-dose (10–16 mg) ได้ผลไม่ต่างกัน แต่ High-dose เกิด serious adverse effects สูงกว่าชัดเจน (14% vs 0%)"
+        ],
+        pearl: "ตารางด้านล่างสรุปเหตุผลเชิงประจักษ์ว่าทำไมปัจจุบันไม่นิยมให้ 96–100 mg แล้ว แต่ใช้ 10 mg bolus + 4 mg q6h แทน"
+      },
+      {
+        num: 14,
+        section: "การรักษาและงานวิจัย",
+        title: "MSCC : Management — ทางเลือกการรักษาจำเพาะ",
+        estSeconds: 20,
+        script: "หลังจากให้ Dexamethasone ประคองอาการแล้ว การรักษาจำเพาะ (Specific treatment) สำหรับ MSCC มี 2 ทางเลือกหลักครับ ได้แก่ 1) การผ่าตัดแล้วตามด้วยการฉายรังสีหลังผ่าตัด (Surgery then post-operative radiation) และ 2) การฉายรังสีอย่างเดียว (Radiation alone) ซึ่งเราจะไปดูหลักฐานงานวิจัยเปรียบเทียบทั้งสองวิธีนี้ในสไลด์ถัดไปครับ",
+        summary: [
+          "ทางเลือกการรักษาจำเพาะหลักมี 2 แนวทาง:",
+          "1) Surgery then post-operative radiation (ผ่าตัด + ฉายรังสีหลังผ่าตัด)",
+          "2) Radiation alone (ฉายรังสีเพียงอย่างเดียว)"
+        ],
+        pearl: "ใช้เป็นสไลด์เชื่อมเข้าสู่ Landmark trial ของ Patchell et al. (Lancet 2005)"
+      },
+      {
+        num: 15,
+        section: "การรักษาและงานวิจัย",
+        title: "MSCC : Management — การศึกษา Patchell et al. (2005)",
+        estSeconds: 45,
+        script: "สไลด์นี้เป็น Landmark RCT โดย Patchell และคณะ ตีพิมพ์ใน Lancet ปี 2005 ศึกษาในผู้ป่วย 111 ราย โดยมี Primary endpoint คือความสามารถในการเดิน เกณฑ์คัดเข้าสำคัญคือมีผล MRI ยืนยัน มีอาการทางระบบประสาทอย่างน้อย 1 อย่าง ยังไม่เป็นอัมพาตสนิทนานเกิน 48 ชั่วโมง มีการกดทับเพียงตำแหน่งเดียว และคาดว่ามีชีวิตอยู่เกิน 3 เดือน ที่สำคัญคือคัดออกในกลุ่มมะเร็งที่ไวต่อรังสีมาก (เช่น Lymphoma, Leukemia, Multiple myeloma, Germ cell) และกลุ่มที่กดเฉพาะ cauda equina ผู้ป่วยถูกสุ่ม 1:1 ระหว่างกลุ่ม Direct decompressive surgery ตามด้วย RT ภายใน 14 วัน เทียบกับกลุ่ม RT อย่างเดียว (3 Gy x 10 ครั้ง เริ่มภายใน 24 ชม.) โดยทุกกลุ่มได้ Dexamethasone 100 mg แล้วต่อด้วย 24 mg q6h ครับ",
+        summary: [
+          "RCT (N=111), Primary Endpoint: ความสามารถในการเดิน (ITT analysis)",
+          "เกณฑ์สำคัญ: กดทับ 1 ตำแหน่ง, อัมพาตสมบูรณ์ไม่เกิน 48 ชม., Life expectancy > 3 เดือน",
+          "คัดออก (Excluded): มะเร็งไวต่อรังสี (Lymphoma, Leukemia, MM, Germ cell) และ Cauda equina ล้วน",
+          "สุ่ม 1:1: ผ่าตัด + Post-op RT (ภายใน 14 วัน) vs RT alone (3 Gy × 10 Fr ภายใน 24 ชม.)"
+        ],
+        pearl: "เน้นย้ำเกณฑ์คัดเข้า/คัดออกในกรอบสีฟ้า เพราะเป็นตัวกำหนดว่าผลวิจัยนี้นำไปใช้กับผู้ป่วยกลุ่มไหนได้จริง"
+      },
+      {
+        num: 16,
+        section: "การรักษาและงานวิจัย",
+        title: "MSCC : Management — ลักษณะพื้นฐานผู้ป่วยในการศึกษา Patchell",
+        estSeconds: 30,
+        script: "ตารางที่ 1 แสดงข้อมูลพื้นฐานของผู้ป่วยทั้งสองกลุ่มในการศึกษา Patchell ซึ่งใกล้เคียงกันดีมากครับ จุดที่เน้นในกรอบสีแดงคือ สัดส่วนผู้ป่วยที่ยังเดินได้ตอนเข้าการศึกษา (35 vs 34 ราย) การกลั้นปัสสาวะอุจจาระได้ (32 vs 30 ราย) และผู้ป่วยที่มีภาวะกระดูกสันหลังไม่มั่นคง (Unstable spine 18 vs 20 ราย) ส่วนกรอบสีน้ำเงินแสดงระยะเวลามัธยฐานตั้งแต่เริ่มมีอาการอ่อนแรงจนถึงได้รับการรักษาอยู่ที่ 12 วันในกลุ่มฉายรังสี และ 10 วันในกลุ่มผ่าตัดครับ",
+        summary: [
+          "กลุ่ม RT alone (n=51) และ Surgery + RT (n=50) มีข้อมูลพื้นฐานสมดุลกัน",
+          "กรอบแดง: Walking at entry (35 vs 34), Continent at entry (32 vs 30), Unstable spine (18 vs 20)",
+          "กรอบน้ำเงิน: ระยะเวลาจากเริ่มมีอาการ motor จนถึงรักษา 12 วัน vs 10 วัน"
+        ],
+        pearl: "ชี้เฉพาะกรอบสีแดงและน้ำเงินตามที่ผู้ทำสไลด์ไฮไลต์ไว้ เพื่อไม่ให้เสียเวลาอ่านทุกบรรทัดในตาราง"
+      },
+      {
+        num: 17,
+        section: "การรักษาและงานวิจัย",
+        title: "MSCC : Management — ผลลัพธ์การศึกษา Patchell et al.",
+        estSeconds: 45,
+        script: "มาดูผลลัพธ์จากงานวิจัย Patchell กันครับ ชัดเจนมากว่ากลุ่มที่ได้ผ่าตัดร่วมกับฉายรังสี (Surgery + RT) เหนือกว่ากลุ่มฉายรังสีอย่างเดียวทุกตัวชี้วัด อัตราผู้ป่วยที่คงความสามารถในการเดินไว้ได้สูงถึง 84% เทียบกับ 57% (Odds ratio = 6.2, P < 0.001) ระยะเวลามัธยฐานที่เดินได้นานถึง 122 วัน เทียบกับเพียง 13 วัน ระยะเวลาที่กลั้นขับถ่ายได้นานกว่าคือ 156 วัน เทียบกับ 17 วัน และที่น่าประทับใจคือในกลุ่มที่เดินไม่ได้ตั้งแต่แรก การผ่าตัดช่วยให้กลับมาเดินได้ถึง 62% เทียบกับ 19% ในกลุ่มฉายรังสีอย่างเดียว นอกจากนี้กลุ่มผ่าตัดยังลดความต้องการใช้สเตียรอยด์และยาแก้ปวดกลุ่มโอปิออยด์ลงได้อย่างมีนัยสำคัญด้วยครับ",
+        summary: [
+          "คงความสามารถในการเดิน (PEP): Surgery+RT 84% vs RT alone 57% (OR 6.2, P < 0.001)",
+          "ระยะเวลาที่เดินได้ (Median): 122 วัน vs 13 วัน (P < 0.003)",
+          "ระยะเวลาที่กลั้นขับถ่ายได้ (Median): 156 วัน vs 17 วัน (P < 0.016)",
+          "เปลี่ยนจากเดินไม่ได้เป็นเดินได้: 62% vs 19% (P = 0.012) และลดการใช้ Steroids/Opioids ลงชัดเจน"
+        ],
+        pearl: "ตัวเลขหลักที่ควรเน้นเสียง: 84% vs 57% และกลับมาเดินได้ 62% vs 19%"
+      },
+      {
+        num: 18,
+        section: "การรักษาและงานวิจัย",
+        title: "MSCC : Surgery — ข้อดีและข้อเสียของการผ่าตัด",
+        estSeconds: 35,
+        script: "แม้การผ่าตัดจะให้ผลลัพธ์ดีในผู้ป่วยที่เหมาะสม แต่เราต้องชั่งน้ำหนักข้อดีและข้อเสียเสมอครับ ข้อดีของการผ่าตัดคือ สามารถแก้ไขภาวะกระดูกสันหลังไม่มั่นคงและเอาชิ้นกระดูกที่กดทับออกได้ทันที ลดการกดทับได้รวดเร็ว ได้ชิ้นเนื้อไปตรวจวินิจฉัยในกรณีไม่ทราบชนิดมะเร็งปฐมภูมิ และใช้ได้ดีในมะเร็งที่ดื้อรังสีหรือลุกลามระหว่างฉายแสง ส่วนข้อเสียคือมีความเสี่ยงภาวะแทรกซ้อนหลังผ่าตัด (morbidity) ประมาณ 20% และอัตราเสียชีวิต 5% ต้องใช้เวลาพักฟื้นและกายภาพบำบัดนาน จึงไม่เหมาะกับผู้ป่วยที่มีอายุขัยสั้น และทำให้ต้องเลื่อนเวลาเริ่มยาเคมีบำบัดออกไปครับ",
+        summary: [
+          "ข้อดี (Pros): แก้ไข spinal instability/bone fragment, คลายการกดทับทันที, ได้ชิ้นเนื้อตรวจ, เหมาะกับเนื้องอกดื้อรังสี",
+          "ข้อเสีย (Cons): Post-op morbidity 20% & mortality 5%, ฟื้นตัวช้า ไม่เหมาะกับ short life expectancy, ล่าช้าในการเริ่ม palliative chemo"
+        ],
+        pearl: "ข้อความสีแดงฝั่ง Pros (กระดูกไม่มั่นคง / ก้อนดื้อรังสี) คือข้อบ่งชี้เด็ดที่รังสีรักษาทดแทนไม่ได้"
+      },
+      {
+        num: 19,
+        section: "การรักษาและงานวิจัย",
+        title: "MSCC : Management — Radiotherapy",
+        estSeconds: 30,
+        script: "สำหรับการฉายรังสี (Radiotherapy) ยังคงเป็นเสาหลักในการรักษา MSCC สำหรับผู้ป่วยส่วนใหญ่ โดยการตอบสนองขึ้นอยู่กับชนิดเนื้อเยื่อมะเร็ง (tumor histology) เช่น กลุ่ม Lymphoma, Myeloma, Breast หรือ Prostate จะตอบสนองดี ส่วนขนาดและตารางการฉายแสง จากการศึกษาของ Rades และคณะ ปี 2004 พบว่าสูตร 30 Gy แบ่งฉาย 10 ครั้ง กับสูตร 40 Gy แบ่งฉาย 20 ครั้ง ให้ผลในการฟื้นฟูกำลังกล้ามเนื้อและอัตราการเดินได้หลังรักษาไม่แตกต่างกัน จึงนิยมใช้สูตรระยะสั้นกว่าอย่าง 30 Gy ใน 10 ครั้งเพื่อความสะดวกของผู้ป่วยครับ",
+        summary: [
+          "Radiotherapy เป็นการรักษาหลัก (Mainstay) โดยการตอบสนองขึ้นกับ tumor histology",
+          "Rades et al. (Cancer 2004): 30 Gy / 10 fractions vs 40 Gy / 20 fractions ให้ผลลัพธ์ด้าน motor function และ ambulatory rate ไม่ต่างกัน"
+        ],
+        pearl: "สามารถเสริมสั้นๆ ว่าเหตุผลที่ใช้ 30 Gy / 10 Fr เพราะผู้ป่วยมะเร็งระยะลุกลามควรใช้เวลาในโรงพยาบาลให้น้อยที่สุด"
+      },
+      {
+        num: 20,
+        section: "การรักษาและงานวิจัย",
+        title: "MSCC : Management — การเลือกแนวทางรักษาที่เหมาะสม",
+        estSeconds: 20,
+        script: "คำถามสำคัญทางคลินิกก็คือ ระหว่าง 'การผ่าตัดร่วมกับฉายรังสี' กับ 'การฉายรังสีอย่างเดียว' เราจะเลือกวิธีไหนให้ผู้ป่วยแต่ละราย และต้องพิจารณาปัจจัยอะไรบ้าง มาดูคำตอบในสไลด์ถัดไปครับ",
+        summary: [
+          "โจทย์ตัดสินใจ: Surgery + Post-op RT vs Radiation alone",
+          "ต้องพิจารณาปัจจัยทั้งฝั่งตัวโรค (Disease factors) และฝั่งตัวผู้ป่วย (Patient factors) ร่วมกัน"
+        ],
+        pearl: "สไลด์ตั้งคำถาม ใช้จังหวะหยุดสั้นๆ เพื่อนำเข้าสู่เกณฑ์คัดเลือกผู้ป่วยในสไลด์ 21"
+      },
+      {
+        num: 21,
+        section: "การรักษาและงานวิจัย",
+        title: "MSCC : ปัจจัยประกอบการตัดสินใจ (Disease vs Patient Factors)",
+        estSeconds: 45,
+        script: "ปัจจัยที่ใช้เลือกการรักษาแบ่งเป็น 2 ฝั่งครับ ฝั่งแรก Disease factors ได้แก่ สาเหตุการกดทับ (ถ้าเป็นชิ้นกระดูกหรือกระดูกไม่มั่นคงควรผ่าตัด), จำนวนตำแหน่งที่กดทับ (ถ้ากดหลายจุดมักเลือกฉายรังสี), ชนิดมะเร็งว่าดื้อรังสีหรือไม่ เช่น Melanoma หรือ RCC, การกระจายของโรคที่อื่น, ประวัติเคยฉายแสงตำแหน่งเดิมมาก่อนหรือไม่ และทราบ primary site หรือยัง ส่วนฝั่ง Patient factors ได้แก่ กำลังกล้ามเนื้อตอนมาตรวจ ระยะเวลาที่มีอาการทางระบบประสาท (เช่น ถ้าอัมพาตสนิทเกิน 48 ชม. ผ่าตัดมักไม่คุ้ม), โรคร่วม และอายุขัยที่คาดว่าจะอยู่ได้ (มักต้องเกิน 3 เดือนจึงคุ้มค่าที่จะผ่าตัดครับ)",
+        summary: [
+          "Disease factors: สาเหตุกดทับ (soft tissue vs bone fragment), จำนวนรอยโรค, ความไวต่อรังสี (e.g. Melanoma/RCC ดื้อรังสี), ขอบเขตโรค, ประวัติฉายแสงเดิม, ทราบ primary หรือยัง",
+          "Patient factors: Motor function แรกรับ, ระยะเวลาที่เกิด deficit, Co-morbidity, Life expectancy"
+        ],
+        pearl: "สรุปหลักจำง่ายๆ: '1 จุด + ไม่มั่นคง/ดื้อรังสี + แข็งแรง + อยู่เกิน 3 เดือน + อัมพาตไม่เกิน 48 ชม.' = ส่งผ่าตัด + ฉายแสง"
+      },
+      {
+        num: 22,
+        section: "สรุปและแบบฝึกหัด",
+        title: "Summary : Management Algorithm (Harrison's)",
+        estSeconds: 45,
+        script: "แผนภูมิสรุปแนวทางการดูแลผู้ป่วยจากตำรา Harrison's ครับ เมื่อผู้ป่วยมะเร็งมาด้วยอาการปวดหลัง ขั้นแรกต้องตรวจระบบประสาท (Neurologic exam) ทันที หากสงสัยว่ามีภาวะไขสันหลังถูกกดทับ (Suspicious for myelopathy) ให้เริ่ม High-dose dexamethasone ทันทีตามกรอบสีเหลือง แล้วส่งตรวจ MRI whole spine หากพบ Epidural metastases ก็เข้าสู่การเลือก Surgery ตามด้วย RT หรือ RT อย่างเดียว ตามเกณฑ์ที่กล่าวมา แต่ถ้าตรวจร่างกายปกติ อย่าเพิ่งวางใจ ให้เช็ก Alarming symptoms เช่น ปวดมากขึ้นเรื่อยๆ, Lhermitte's sign หรือปวดเมื่อไอ/เบ่ง/นอนราบ ถ้ามีอาการเหล่านี้หรือ Plain X-ray ผิดปกติ ต้องส่ง MRI ต่อทันที และถ้าให้ยารักษาตามอาการแล้วไม่ดีขึ้น ต้องกลับมาประเมินซ้ำเสมอครับ",
+        summary: [
+          "Back pain → ตรวจ Neurologic exam ทันที",
+          "สงสัย Myelopathy → ให้ High-dose Dexamethasone ทันที + MRI whole spine",
+          "พบ Epidural metastases → พิจารณา Surgery + RT หรือ RT alone",
+          "Neuro exam ปกติ → คัดกรอง Alarming symptoms (ปวดรุนแรงขึ้น, Lhermitte's sign, แย่ลงเมื่อไอ/เบ่ง/นอนราบ) หรือ X-ray ผิดปกติ → ส่ง MRI"
+        ],
+        pearl: "ชี้ตามกรอบสีเหลืองในผัง: Neurologic exam → High-dose dexamethasone → Surgery+RT / RT alone เป็นเส้นทางด่วนที่ห้ามพลาด"
+      },
+      {
+        num: 23,
+        section: "สรุปและแบบฝึกหัด",
+        title: "MSCC : Key Message (บทสรุปสำคัญ)",
+        estSeconds: 35,
+        script: "สุดท้ายนี้ขอสรุป Key Message ที่อยากฝากไว้ครับ 1) MSCC คือ True oncologic emergency 2) หัวใจสำคัญคือการวินิจฉัยให้เร็ว หากปวดหลังยังไม่มีอาการระบบประสาทส่ง MRI ภายใน 1 สัปดาห์ แต่ถ้ามีอาการระบบประสาทแล้วต้อง MRI ภายใน 24 ชั่วโมง และควรสแกนทั้ง Whole spine 3) เป้าหมายคือการรักษาการทำงานของระบบประสาทเพื่อคุณภาพชีวิตที่ดี 4) ให้ Dexamethasone ทันทีที่สงสัยโดยไม่ต้องรอผล MRI และ 5) การดูแลต้องอาศัยทีมสหสาขาวิชาชีพ ทั้งออร์โธปิดิกส์ รังสีรักษา และอายุรศาสตร์มะเร็ง เพื่อคัดเลือกผู้ป่วยที่ได้ประโยชน์จากการผ่าตัดอย่างเหมาะสม ขอบคุณครับ/ค่ะ",
+        summary: [
+          "MSCC เป็น True oncologic emergency ที่ต้องวินิจฉัยเร็ว (Early diagnosis)",
+          "MRI: ภายใน 1 สัปดาห์ (ปวดหลังไม่มี deficit) | ภายใน 1 วัน (มี neuro deficit) และทำ Whole spine",
+          "เริ่ม Dexamethasone ทันทีเมื่อสงสัย ไม่ต้องรอผล MRI",
+          "ใช้ทีมสหสาขาวิชาชีพ (Ortho, RT, Onco) คัดเลือกผู้ป่วยที่เหมาะสมกับการผ่าตัด"
+        ],
+        pearl: "ปิดท้ายการนำเสนออย่างมั่นใจด้วย 4 ประโยคหลัก: Emergency → Fast MRI → Immediate Dexa → MDT"
+      },
+      {
+        num: 24,
+        section: "สรุปและแบบฝึกหัด",
+        title: "คำถามทบทวน: Brain Herniation in Brain Metastasis",
+        estSeconds: 35,
+        script: "แถมคำถามทบทวนท้ายคาบ 1 ข้อครับ: 'อะไรคือการรักษาอันดับแรก (First-line management) สำหรับภาวะ Brain herniation ในผู้ป่วย Brain metastasis?' ตัวเลือกมี WBRT, ให้ยาสเตียรอยด์ชนิดกินทันที, ผ่าตัด Craniotomy, ให้สารน้ำ Isotonic saline ร่วมกับ IV Dexamethasone หรือให้ยาเคมีบำบัดเข้าทางน้ำไขสันหลัง ... คำตอบที่ถูกต้องคือข้อ D ครับ คือการให้ Isotonic saline hydration ร่วมกับ IV dexamethasone เพื่อลดภาวะสมองบวมแบบ vasogenic อย่างเร่งด่วน ส่วนแบบรับประทานออกฤทธิ์ช้าและไม่ปลอดภัยในคนไข้ซึม และไม่ควรให้สารน้ำ hypotonic เพราะจะยิ่งทำให้สมองบวมมากขึ้นครับ",
+        summary: [
+          "โจทย์: First-line management สำหรับภาวะ Brain herniation ใน Brain metastasis",
+          "คำตอบที่ถูกต้อง: ข้อ D — Isotonic saline hydration and IV dexamethasone",
+          "เหตุผล: ลด vasogenic cerebral edema เร่งด่วนทางหลอดเลือดดำ และคงสมดุลสารน้ำด้วย Isotonic saline (หลีกเลี่ยง hypotonic fluid)"
+        ],
+        pearl: "กดปุ่ม 'ดูเฉลย' ด้านบนเพื่อซ่อน/แสดงเฉลยเวลาใช้ถามผู้ฟังในห้องบรรยาย"
+      }
+    ];
+
+    const SECTIONS = [
+      { id: "all", label: "ทั้งหมด (24)" },
+      { id: "บทนำและกลไก", label: "กลไก (1–3)" },
+      { id: "พยาธิสรีรวิทยาและสาเหตุ", label: "พยาธิฯ & สาเหตุ (4–6)" },
+      { id: "อาการทางคลินิก", label: "อาการ (7–8)" },
+      { id: "การตรวจวินิจฉัย", label: "วินิจฉัย (9–12)" },
+      { id: "การรักษาและงานวิจัย", label: "รักษา & วิจัย (13–21)" },
+      { id: "สรุปและแบบฝึกหัด", label: "สรุป & โจทย์ (22–24)" }
+    ];
+
+    let currentIdx = 0;
+    let activeSection = "all";
+    let viewMode = "present";
+    let fontScale = 0;
+    let timerSeconds = 0;
+    let timerInterval = null;
+
+    function init() {
+      const dd = document.getElementById("slideDropdown");
+      SLIDES_DATA.forEach((s, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.textContent = `${s.num}. ${s.title}`;
+        dd.appendChild(opt);
+      });
+
+      const savedTheme = localStorage.getItem("mscc-theme") || "light";
+      applyTheme(savedTheme);
+
+      renderSectionPills();
+      renderThumbStrip();
+      setViewMode("present");
+      goToSlide(0);
+      applyFontSize();
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem("mscc-theme", theme);
+      document.getElementById("btnTheme").textContent = theme === "dark" ? "โหมดสว่าง" : "โหมดมืด";
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") || "light";
+      applyTheme(cur === "light" ? "dark" : "light");
+    }
+
+    function setViewMode(mode) {
+      viewMode = mode;
+      document.getElementById("viewPresent").classList.toggle("hidden", mode !== "present");
+      document.getElementById("viewOverview").classList.toggle("hidden", mode !== "overview");
+      document.getElementById("viewSummary").classList.toggle("hidden", mode !== "summary");
+
+      const btns = {
+        present: document.getElementById("btnModePresent"),
+        overview: document.getElementById("btnModeOverview"),
+        summary: document.getElementById("btnModeSummary")
+      };
+      Object.entries(btns).forEach(([k, btn]) => {
+        if (k === mode) {
+          btn.className = "px-2.5 py-1.5 rounded-md font-medium transition-colors cursor-pointer bg-[var(--primary)] text-[var(--primary-foreground)]";
+        } else {
+          btn.className = "px-2.5 py-1.5 rounded-md font-medium transition-colors cursor-pointer text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+        }
+      });
+
+      if (mode === "overview") renderOverview();
+    }
+
+    function renderSectionPills() {
+      const wrap = document.getElementById("sectionPills");
+      wrap.innerHTML = "";
+      SECTIONS.forEach(sec => {
+        const btn = document.createElement("button");
+        const isActive = activeSection === sec.id;
+        btn.textContent = sec.label;
+        btn.className = isActive
+          ? "px-2.5 py-1 rounded-full text-xs font-medium whitespace-nowrap bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer"
+          : "px-2.5 py-1 rounded-full text-xs font-medium whitespace-nowrap border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer";
+        btn.onclick = () => {
+          activeSection = sec.id;
+          renderSectionPills();
+          if (sec.id !== "all") {
+            const firstIdx = SLIDES_DATA.findIndex(s => s.section === sec.id);
+            if (firstIdx !== -1) goToSlide(firstIdx);
+          }
+          renderThumbStrip();
+        };
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderThumbStrip() {
+      const strip = document.getElementById("thumbStrip");
+      strip.innerHTML = "";
+      SLIDES_DATA.forEach((s, idx) => {
+        if (activeSection !== "all" && s.section !== activeSection) return;
+        const btn = document.createElement("button");
+        const isActive = idx === currentIdx;
+        btn.id = `thumb-${idx}`;
+        btn.onclick = () => goToSlide(idx);
+        btn.className = `shrink-0 w-24 rounded-lg border overflow-hidden transition-all cursor-pointer flex flex-col bg-[var(--card)] ${
+          isActive
+            ? "border-[var(--primary)] ring-2 ring-[var(--primary)]"
+            : "border-[var(--border)] opacity-75 hover:opacity-100"
+        }`;
+        btn.innerHTML = `
+          <img src="${window.SLIDE_IMAGES[idx]}" alt="Slide ${s.num}" class="w-full aspect-video object-cover bg-[var(--content)]" loading="lazy" />
+          <div class="px-1.5 py-0.5 text-[11px] font-mono text-center truncate w-full ${
+            isActive ? "bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold" : "text-[var(--muted-foreground)]"
+          }">หน้า ${s.num}</div>
+        `;
+        strip.appendChild(btn);
+      });
+    }
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= SLIDES_DATA.length) return;
+      currentIdx = idx;
+      const s = SLIDES_DATA[idx];
+
+      document.getElementById("mainSlideImg").src = window.SLIDE_IMAGES[idx];
+      document.getElementById("mainSlideImg").alt = `Slide ${s.num}: ${s.title}`;
+      document.getElementById("slideCounter").textContent = `${s.num} / ${SLIDES_DATA.length}`;
+      document.getElementById("estTimeTag").textContent = `เวลาพูดแนะนำ ~${s.estSeconds} วินาที`;
+      document.getElementById("slideDropdown").value = idx;
+
+      document.getElementById("badgeSection").textContent = s.section;
+      document.getElementById("badgeNum").textContent = `สไลด์ที่ ${s.num}`;
+      document.getElementById("slideTitle").textContent = s.title;
+      document.getElementById("speakerScriptBox").textContent = s.script;
+
+      const ul = document.getElementById("keyPointsList");
+      ul.innerHTML = "";
+      s.summary.forEach(pt => {
+        const li = document.createElement("li");
+        li.textContent = pt;
+        ul.appendChild(li);
+      });
+
+      const pearlBox = document.getElementById("pearlBox");
+      if (s.pearl) {
+        pearlBox.classList.remove("hidden");
+        document.getElementById("pearlText").textContent = s.pearl;
+      } else {
+        pearlBox.classList.add("hidden");
+      }
+
+      const quizBox = document.getElementById("quizBox");
+      quizBox.classList.toggle("hidden", s.num !== 24);
+      document.getElementById("quizAnswerContent").classList.add("hidden");
+      document.getElementById("btnRevealQuiz").textContent = "ดูเฉลย";
+
+      document.getElementById("btnPrev").disabled = idx === 0;
+      document.getElementById("btnNext").disabled = idx === SLIDES_DATA.length - 1;
+
+      renderThumbStrip();
+      const activeThumb = document.getElementById(`thumb-${idx}`);
+      if (activeThumb) {
+        activeThumb.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+      if (!document.getElementById("zoomModal").classList.contains("hidden")) {
+        updateZoomImage();
+      }
+    }
+
+    function prevSlide() { if (currentIdx > 0) goToSlide(currentIdx - 1); }
+    function nextSlide() { if (currentIdx < SLIDES_DATA.length - 1) goToSlide(currentIdx + 1); }
+
+    function toggleQuizAnswer() {
+      const el = document.getElementById("quizAnswerContent");
+      const btn = document.getElementById("btnRevealQuiz");
+      const hidden = el.classList.toggle("hidden");
+      btn.textContent = hidden ? "ดูเฉลย" : "ซ่อนเฉลย";
+    }
+
+    function cycleFontSize() {
+      fontScale = (fontScale + 1) % 3;
+      applyFontSize();
+    }
+
+    function applyFontSize() {
+      const box = document.getElementById("speakerScriptBox");
+      const btn = document.getElementById("btnFontSize");
+      box.classList.remove("text-sm", "text-base", "text-lg");
+      if (fontScale === 0) {
+        box.classList.add("text-sm");
+        btn.textContent = "ตัวอักษร: ปกติ";
+      } else if (fontScale === 1) {
+        box.classList.add("text-base");
+        btn.textContent = "ตัวอักษร: ใหญ่";
+      } else {
+        box.classList.add("text-lg");
+        btn.textContent = "ตัวอักษร: ใหญ่มาก";
+      }
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("btnTimerToggle");
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "เริ่ม";
+      } else {
+        timerInterval = setInterval(() => {
+          timerSeconds++;
+          const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+          const s = String(timerSeconds % 60).padStart(2, "0");
+          document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+        }, 1000);
+        btn.textContent = "พัก";
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        document.getElementById("btnTimerToggle").textContent = "เริ่ม";
+      }
+      timerSeconds = 0;
+      document.getElementById("timerDisplay").textContent = "00:00";
+    }
+
+    function copyCurrentScript() {
+      const s = SLIDES_DATA[currentIdx];
+      const text = `[สไลด์ ${s.num}: ${s.title}]\n${s.script}`;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("btnCopyOne");
+        btn.textContent = "คัดลอกแล้ว ✓";
+        setTimeout(() => btn.textContent = "คัดลอกบทพูด", 1500);
+      });
+    }
+
+    function copyAllScripts() {
+      const text = SLIDES_DATA.map(s =>
+        `=== สไลด์ ${s.num}: ${s.title} (~${s.estSeconds} วิ) ===\n${s.script}\n\nสรุป:\n- ${s.summary.join("\n- ")}`
+      ).join("\n\n");
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById("btnCopyAll");
+        btn.textContent = "คัดลอกครบ 24 หน้าแล้ว ✓";
+        setTimeout(() => btn.textContent = "คัดลอกบทพูดทั้งหมด", 1800);
+      });
+    }
+
+    function openZoomModal() {
+      updateZoomImage();
+      document.getElementById("zoomModal").classList.remove("hidden");
+    }
+
+    function closeZoomModal() {
+      document.getElementById("zoomModal").classList.add("hidden");
+    }
+
+    function updateZoomImage() {
+      const s = SLIDES_DATA[currentIdx];
+      document.getElementById("zoomImg").src = window.SLIDE_IMAGES[currentIdx];
+      document.getElementById("zoomCaption").textContent = `สไลด์ ${s.num} / ${SLIDES_DATA.length} — ${s.title}`;
+    }
+
+    function renderOverview() {
+      const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
+      const filterSec = document.getElementById("overviewFilter").value;
+      const list = document.getElementById("overviewList");
+      list.innerHTML = "";
+
+      const filtered = SLIDES_DATA.filter(s => {
+        if (filterSec !== "all" && s.section !== filterSec) return false;
+        if (!q) return true;
+        const hay = `${s.title} ${s.section} ${s.script} ${s.summary.join(" ")} ${s.pearl || ""}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-8 text-center text-sm text-[var(--muted-foreground)]">ไม่พบสไลด์ที่ตรงกับคำค้นหา</div>`;
+        return;
+      }
+
+      filtered.forEach(s => {
+        const idx = s.num - 1;
+        const card = document.createElement("article");
+        card.className = "print-break rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start";
+        card.innerHTML = `
+          <div class="lg:col-span-5 flex flex-col gap-2">
+            <div class="rounded-lg border border-[var(--border)] overflow-hidden bg-[var(--content)] cursor-pointer" onclick="setViewMode('present'); goToSlide(${idx});">
+              <img src="${window.SLIDE_IMAGES[idx]}" alt="Slide ${s.num}" class="w-full aspect-video object-contain" loading="lazy" />
+            </div>
+            <div class="no-print flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+              <span>${s.section} • ~${s.estSeconds} วิ</span>
+              <button onclick="setViewMode('present'); goToSlide(${idx});" class="text-[var(--primary)] font-medium hover:underline cursor-pointer">
+                เปิดในโหมดนำเสนอ →
+              </button>
+            </div>
+          </div>
+          <div class="lg:col-span-7 flex flex-col gap-2.5">
+            <div class="flex items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2">
+              <h3 class="text-sm sm:text-base font-bold text-[var(--foreground)]">
+                <span class="text-[var(--primary)] mr-1">#${s.num}</span> ${s.title}
+              </h3>
+            </div>
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-xs sm:text-sm leading-relaxed text-[var(--foreground)]">
+              <div class="text-xs font-semibold text-[var(--primary)] mb-1">บทพูดแนะนำ</div>
+              ${s.script}
+            </div>
+            <ul class="list-disc pl-4 space-y-1 text-xs text-[var(--muted-foreground)]">
+              ${s.summary.map(pt => `<li>${pt}</li>`).join("")}
+            </ul>
+          </div>
+        `;
+        list.appendChild(card);
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT" || e.target.tagName === "TEXTAREA") return;
+      if (e.key === "ArrowRight" || e.key === " ") {
+        if (viewMode === "present") { e.preventDefault(); nextSlide(); }
+      } else if (e.key === "ArrowLeft") {
+        if (viewMode === "present") { e.preventDefault(); prevSlide(); }
+      } else if (e.key === "f" || e.key === "F") {
+        if (viewMode === "present") {
+          const modal = document.getElementById("zoomModal");
+          if (modal.classList.contains("hidden")) openZoomModal();
+          else closeZoomModal();
+        }
+      } else if (e.key === "Escape") {
+        closeZoomModal();
+      }
+    });
+
+    init();
+  </script>
+</body>
+</html>
